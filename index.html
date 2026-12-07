@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5fa">
+  <meta name="description" content="为个人网站、作品集和漫剧创作收藏的设计参考。浏览动态字体、网页动效、人物面容和服装造型灵感。">
+  <title>设计灵感收藏｜个人网站、作品集与漫剧</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f7f5fa;
+      --ink: #242029;
+      --muted: #655e6a;
+      --line: #d9d4df;
+      --violet: #5c36aa;
+      --lilac: #d9c9ff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 1rem; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 "DM Sans", "PingFang SC", "Microsoft YaHei", sans-serif; }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 3px solid #855ad4; outline-offset: 5px; }
+    p, h1, h2, h3 { margin: 0; }
+    .page { max-width: 1160px; margin: auto; padding: 0 clamp(18px, 5vw, 68px) 48px; }
+    .cover { position: relative; isolation: isolate; display: flex; align-items: center; min-height: 230px; padding: 38px 0 24px; border-bottom: 2px solid var(--ink); }
+    .cover h1 { margin: .13em 0; font-size: clamp(40px, 6.4vw, 84px); line-height: 1.16; font-weight: 850; letter-spacing: -.065em; }
+    .cover p { color: var(--muted); font-size: clamp(15px, 1.55vw, 19px); letter-spacing: .12em; }
+    .art { position: absolute; z-index: -1; inset: 0 0 0 auto; width: 35%; overflow: hidden; }
+    .sheet { position: absolute; display: block; height: 70%; aspect-ratio: .78; left: 20%; top: 18%; border: 1px solid #393141; }
+    .sheet.a { background: #f2cc60; transform: rotate(-20deg); }
+    .sheet.b { left: 32%; transform: rotate(-3deg); background: repeating-linear-gradient(0deg, #c4b3e9 0 6px, #4d4267 6px 7px); }
+    .sheet.c { top: 14%; left: 43%; transform: rotate(15deg); background: #322447; overflow: hidden; }
+    .sheet.c::after { content: ""; display: block; width: 168%; aspect-ratio: 1; position: absolute; left: -30%; top: -12%; border-radius: 50%; background: repeating-radial-gradient(ellipse at center, #e6cfff 0 4px, transparent 5px 11px); }
+    nav { display: flex; flex-wrap: wrap; gap: 6px 24px; margin: 10px 0 32px; }
+    nav a { color: var(--muted); font-size: 14px; padding: 7px 0; }
+    nav a:hover, .links a:hover { color: var(--violet); text-decoration: underline; text-underline-offset: .25em; }
+    section + section { margin-top: 40px; }
+    h2 { display: flex; align-items: center; gap: 10px; font-size: clamp(22px, 2.4vw, 30px); line-height: 1.3; letter-spacing: -.04em; }
+    h2::before { content: ""; width: 10px; height: 21px; background: var(--lilac); border-radius: 2px; transform: skew(-12deg); }
+    .web { display: grid; grid-template-columns: minmax(0, .84fr) minmax(0, 1.3fr); gap: 26px; margin-top: 18px; }
+    .feature { position: relative; display: flex; flex-direction: column; isolation: isolate; overflow: hidden; padding: 23px; color: #fff; background: #39216d; border-radius: 14px; }
+    .feature::before { position: absolute; z-index: -1; content: ""; inset: 0; background: radial-gradient(ellipse at 110% 20%, #7545b2, transparent 75%); }
+    .sample { flex: 1; min-height: 85px; position: relative; margin: 0 0 12px; }
+    .sample::after { content: "Aa"; display: block; width: fit-content; font: italic 88px/.95 Georgia, serif; color: #ebdbff; letter-spacing: -.12em; transform: rotate(-7deg); text-shadow: 3px 3px #7545b2, 4px 4px #edbb5a; }
+    .arrow { flex: none; font: 23px/1 Arial, sans-serif; color: var(--violet); }
+    .feature .arrow { position: absolute; right: 18px; top: 18px; color: white; }
+    h3 { font-size: 22px; line-height: 1.28; letter-spacing: -.03em; overflow-wrap: anywhere; }
+    .topic { color: var(--muted); font-size: 14px; }
+    .feature .topic { color: #e9d9ff; }
+    .feature h3 { font-size: 34px; margin-bottom: 2px; }
+    .feature p { margin-top: 9px; font-size: 15px; }
+    .feature .tip { padding-top: 13px; margin-top: 16px; border-top: 1px solid #9e87ba; color: #f6e8ff; font-size: 14px; }
+    .list { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; }
+    .entry { display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; align-items: center; gap: 15px; padding: 13px 4px; border-top: 1px solid var(--line); }
+    .list .entry:last-child, .portraits .entry { border-bottom: 1px solid var(--line); }
+    .entry h3 { font-size: 20px; }
+    .entry p { font-size: 14px; color: var(--muted); }
+    .entry h3 span { display: inline-block; margin-left: 7px; font-size: 13px; font-weight: 500; letter-spacing: normal; color: var(--muted); }
+    .entry:hover h3, .feature:hover h3 { text-decoration: underline; text-underline-offset: .16em; }
+    .tile { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 10px; color: var(--ink); font: 700 22px/1 Georgia, serif; }
+    .mesh { background: #d8e5e3; }
+    .huaban { background: #f3d4ce; }
+    .cssda { background: #e4d9f0; }
+    .motion { background: #f3e7bb; }
+    .mj { background: #d5dfed; }
+    .pin { background: #f4d8dd; }
+    .portraits { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 18px; }
+    .portraits .entry { align-items: start; padding: 18px 4px; }
+    .portraits .arrow { align-self: center; }
+    .links { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 0; padding: 0; list-style: none; }
+    .links a { display: inline-flex; align-items: center; gap: 10px; padding: 8px 15px; border: 1px solid var(--line); border-radius: 20px; background: #fff; font-size: 15px; }
+    .links .arrow { font-size: 15px; }
+    @media (max-width: 760px) {
+      .cover { min-height: 175px; }
+      .web { gap: 15px; grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr); }
+      .entry h3 span { display: block; margin: 3px 0; }
+      .entry { gap: 10px; }
+      .portraits { gap: 15px; }
+    }
+    @media (max-width: 590px) {
+      .page { padding-bottom: 32px; }
+      .cover { min-height: 146px; padding: 22px 0 18px; }
+      .cover p { font-size: 13px; letter-spacing: .08em; }
+      .art { width: 25%; }
+      .sheet { height: 49%; top: 29%; left: 5%; }
+      .sheet.b { left: 15%; }
+      .sheet.c { left: 25%; top: 26%; }
+      nav { gap: 3px 15px; margin: 6px 0 20px; }
+      nav a { font-size: 13px; }
+      .web, .portraits { grid-template-columns: 1fr; gap: 14px; margin-top: 14px; }
+      .feature { padding: 19px; }
+      .sample { position: absolute; right: 46px; top: 18px; opacity: .75; }
+      .sample::after { font-size: 44px; }
+      .portraits { gap: 0; }
+      .portraits .entry + .entry { border-top: 0; }
+      .entry { padding: 14px 2px; }
+      .entry h3 span { display: inline-block; margin: 0 0 0 6px; }
+      section + section { margin-top: 30px; }
+    }
+    @media (max-width: 350px) {
+      .cover h1 { font-size: 36px; }
+      .art { width: 22%; }
+      .entry h3 span { display: block; margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="cover">
+      <div><p>个人网站 · 作品集 · 漫剧</p><h1>设计灵感收藏</h1></div>
+      <div class="art" aria-hidden="true"><i class="sheet a"></i><i class="sheet b"></i><i class="sheet c"></i></div>
+    </header>
+    <nav aria-label="分类导航">
+      <a href="#web">网站与作品集</a><a href="#characters">漫剧人物与造型</a><a href="#more">其他设计灵感</a>
+    </nav>
+    <main>
+      <section id="web" aria-labelledby="web-title">
+        <h2 id="web-title">网站与作品集</h2>
+        <div class="web">
+          <a class="feature" href="https://swashmotion.com/templates" target="_blank" rel="noopener noreferrer">
+            <span class="sample" aria-hidden="true"></span><span class="arrow" aria-hidden="true">↗</span>
+            <h3>Swash</h3><span class="topic">动态字体与海报</span>
+            <p>看文字怎么动，也看字体、字号、配色和画面构图。</p>
+            <p class="tip">选中喜欢的模板，点「复制链接」，把链接和想替换的文字一起发给AI。</p>
+          </a>
+          <div class="list">
+            <a class="entry" href="https://mesh3d.gallery/websites" target="_blank" rel="noopener noreferrer">
+              <span class="tile mesh" aria-hidden="true">M</span><div><h3>Mesh3D<span>作品集设计</span></h3><p>找有空间感的作品集，参考网页动效和作品展示方式。</p></div><span class="arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="entry" href="https://huaban.com/discovery/design" target="_blank" rel="noopener noreferrer">
+              <span class="tile huaban" aria-hidden="true">花</span><div><h3>花瓣<span>设计素材</span></h3><p>参考画面构图、配色和视觉素材。</p></div><span class="arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="entry" href="https://www.cssdesignawards.com/wotd-award-winners?page=2" target="_blank" rel="noopener noreferrer">
+              <span class="tile cssda" aria-hidden="true">W.</span><div><h3>CSS Design Awards<span>获奖网站</span></h3><p>参考网页排版、视觉风格和整体设计。</p></div><span class="arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="entry" href="https://motionsites.ai/?prompt=noodle-twirl" target="_blank" rel="noopener noreferrer">
+              <span class="tile motion" aria-hidden="true">≈</span><div><h3>MotionSites<span>网页特效</span></h3><p>从Noodle Twirl案例看网站动画和局部特效。</p></div><span class="arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </section>
+      <section id="characters" aria-labelledby="characters-title">
+        <h2 id="characters-title">漫剧人物与造型</h2>
+        <div class="portraits">
+          <a class="entry" href="https://www.midjourney.com/explore?tab=top" target="_blank" rel="noopener noreferrer">
+            <span class="tile mj" aria-hidden="true">Mj</span><div><h3>Midjourney<span>艺术感人像</span></h3><p>参考人物面容、服装搭配和整体画风，也可以找场景灵感。</p></div><span class="arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="entry" href="https://www.pinterest.com/" target="_blank" rel="noopener noreferrer">
+            <span class="tile pin" aria-hidden="true">P</span><div><h3>Pinterest<span>人像与时尚穿搭</span></h3><p>收集精美人像、面部特写和穿搭素材。</p></div><span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
+      <section id="more" aria-labelledby="more-title">
+        <h2 id="more-title">其他设计灵感</h2>
+        <ul class="links">
+          <li><a href="https://www.behance.net/" target="_blank" rel="noopener noreferrer">Behance<span class="arrow" aria-hidden="true">↗</span></a></li>
+          <li><a href="https://huaban.com/" target="_blank" rel="noopener noreferrer">花瓣<span class="arrow" aria-hidden="true">↗</span></a></li>
+          <li><a href="https://www.zcool.com.cn/" target="_blank" rel="noopener noreferrer">站酷<span class="arrow" aria-hidden="true">↗</span></a></li>
+          <li><a href="https://www.xiaohongshu.com/" target="_blank" rel="noopener noreferrer">小红书<span class="arrow" aria-hidden="true">↗</span></a></li>
+        </ul>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
